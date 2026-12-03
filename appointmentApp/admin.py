@@ -7,6 +7,7 @@ from django.utils import timezone
 from .models import Appointment
 
 
+
 class AppointmentInline(admin.StackedInline):
     model = Appointment
     extra = 0

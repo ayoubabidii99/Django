@@ -1,9 +1,22 @@
-
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
 from .models import User, Doctor, Patient, Specialty
 from AppointmentApp.admin import AppointmentInline
+
+
+@admin.register(User)
+class CustomUserAdmin(UserAdmin):
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        ("Informations personnelles", {
+            "classes": ("wide",),
+            "fields": (
+                "first_name",
+                "last_name",
+                "email"
+            )
+        }),
+    )
 
 
 @admin.register(Specialty)
@@ -51,6 +64,13 @@ class DoctorAdmin(admin.ModelAdmin):
         }),
     )
 
+    inlines = [AppointmentInline]
+
+    def save_model(self, request, obj, form, change):
+        if not change:
+            obj.set_password(obj.password)
+        return super().save_model(request, obj, form, change)
+
 
 @admin.register(Patient)
 class PatientAdmin(admin.ModelAdmin):
@@ -87,20 +107,6 @@ class PatientAdmin(admin.ModelAdmin):
                 "national_id",
                 "phone",
                 "birth_date"
-            )
-        }),
-    )
-
-
-@admin.register(User)
-class CustomUserAdmin(UserAdmin):
-    add_fieldsets = UserAdmin.add_fieldsets + (
-        ("Informations personnelles", {
-            "classes": ("wide",),
-            "fields": (
-                "first_name",
-                "last_name",
-                "email"
             )
         }),
     )
