@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-3g%morc!=oond27f$__sl3t!d!^3o!u#959ozl#w%&x@5+(nl*'
+SECRET_KEY = 'django-insecure-qgql2$9=4jn!6$_1&t3(=2%_wdalacx8pep5lir=6gvv1us_4j'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -38,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'AccountApp',
-    'appointmentApp',
+    'AppointmentApp',
 ]
 
 MIDDLEWARE = [
@@ -77,7 +77,7 @@ WSGI_APPLICATION = 'workshop1.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': BASE_DIR / 'Ayoub_abidi.sqlite3',
     }
 }
 
@@ -124,3 +124,4 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL= '/media/'
 MEDIA_ROOT = BASE_DIR /'media'
+AUTH_USER_MODEL = "AccountApp.User"
